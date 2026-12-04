@@ -66,9 +66,9 @@
 
 #webcam-container canvas {
     display: block;
-    width: 100% !important;
+    width: 100% ;
     max-width: 300px;
-    height: auto !important;
+    height: auto ;
     border-radius: 12px;
 }
 
