@@ -2,9 +2,6 @@
    EQUIPO 4: Tarjetas, botón de cámara, visor, resultados y consejos
    ========================================================================== */
 
-/* =====================================
-   TARJETAS Y CONTENEDORES
-===================================== */
 
 .container {
     display: flex;
@@ -24,9 +21,7 @@
     margin: 20px auto;
 }
 
-/* =====================================
-   BOTÓN DE CÁMARA
-===================================== */
+
 
 .mapa-centro button {
     background: linear-gradient(135deg, #38a169, #2f855a);
@@ -52,9 +47,7 @@
     transform: scale(0.96);
 }
 
-/* =====================================
-   VISOR DE CÁMARA
-===================================== */
+
 
 #webcam-container {
     display: flex;
@@ -79,9 +72,7 @@
     border-radius: 12px;
 }
 
-/* =====================================
-   RESULTADOS DEL CLASIFICADOR
-===================================== */
+
 
 #label-container {
     width: 85%;
@@ -99,32 +90,7 @@
     transition: all 0.3s ease;
 }
 
-/* =====================================
-   CONSEJO SALUDABLE
-===================================== */
 
-.consejo-saludable {
-    width: 85%;
-    max-width: 650px;
-    padding: 20px;
-    margin: 20px auto;
-    background: #f0fff4;
-    border-left: 6px solid #38a169;
-    border-radius: 12px;
-    color: #276749;
-    font-size: 16px;
-    line-height: 1.6;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.consejo-saludable strong {
-    color: #22543d;
-    font-size: 18px;
-}
-
-/* =====================================
-   DISEÑO RESPONSIVE PARA MÓVILES
-===================================== */
 
 @media (max-width: 600px) {
 
