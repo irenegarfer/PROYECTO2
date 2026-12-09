@@ -3,6 +3,11 @@
    ========================================================================== */
 
 
+
+/* =====================================
+   TARJETAS Y CONTENEDORES
+===================================== */
+
 .container {
     display: flex;
     flex-direction: column;
@@ -21,7 +26,9 @@
     margin: 20px auto;
 }
 
-
+/* =====================================
+   BOTÓN DE CÁMARA
+===================================== */
 
 .mapa-centro button {
     background: linear-gradient(135deg, #38a169, #2f855a);
@@ -47,7 +54,9 @@
     transform: scale(0.96);
 }
 
-
+/* =====================================
+   VISOR DE CÁMARA
+===================================== */
 
 #webcam-container {
     display: flex;
@@ -66,13 +75,15 @@
 
 #webcam-container canvas {
     display: block;
-    width: 100% ;
+    width: 100% !important;
     max-width: 300px;
-    height: auto ;
+    height: auto !important;
     border-radius: 12px;
 }
 
-
+/* =====================================
+   RESULTADOS DEL CLASIFICADOR
+===================================== */
 
 #label-container {
     width: 85%;
@@ -90,6 +101,44 @@
     transition: all 0.3s ease;
 }
 
+
+/* =====================================
+   DISEÑO RESPONSIVE PARA MÓVILES
+===================================== */
+
+@media (max-width: 600px) {
+
+    .mapa-centro {
+        width: 90%;
+        padding: 15px;
+    }
+
+    #webcam-container {
+        width: 90%;
+        min-height: 280px;
+        padding: 10px;
+    }
+
+    #webcam-container canvas {
+        max-width: 100%;
+    }
+
+    #label-container {
+        width: 90%;
+        font-size: 16px;
+        padding: 15px;
+    }
+
+    .consejo-saludable {
+        width: 90%;
+        font-size: 14px;
+    }
+
+    .mapa-centro button {
+        width: 90%;
+        padding: 13px;
+    }
+}
 
 
 
