@@ -2,3 +2,123 @@
    EQUIPO 3: Estructura general, espaciados y adaptabilidad (responsive)
    ========================================================================== */
 
+/* =====================================
+   EQUIPO 3 - DISEÑO Y DISPOSICION
+   ===================================== */
+
+/* ORGANIZACION GENERAL DE LA PAGINA */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+/* IMAGEN DEL LOGO */
+
+.logo {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 15px;
+}
+
+/* MAPA DEL CENTRO */
+
+.mapa-centro {
+    width: 100%;
+    max-width: 100%;
+    margin: 25px auto;
+}
+
+.mapa-centro iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 300px;
+    border: 0;
+}
+
+/* ZONA DE LA CAMARA */
+
+#webcam-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 20px auto;
+}
+
+#webcam-container canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* RESULTADOS DEL RECONOCIMIENTO */
+
+#label-container {
+    width: 100%;
+    text-align: center;
+    margin: 20px auto;
+}
+
+/* CONSEJOS */
+
+#consejo-box {
+    width: 100%;
+    margin: 25px auto;
+}
+
+/* ADAPTACION A MOVILES */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .logo {
+        max-width: 80%;
+    }
+
+    .mapa-centro {
+        width: 100%;
+        margin: 15px auto;
+    }
+
+    .mapa-centro iframe {
+        width: 100%;
+        min-height: 250px;
+    }
+
+    #webcam-container canvas {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+    }
+
+    #label-container {
+        width: 100%;
+    }
+
+    #consejo-box {
+        width: 100%;
+        padding: 15px;
+    }
+
+}
