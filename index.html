@@ -61,7 +61,7 @@
         let model, webcam, labelContainer, maxPredictions;
         let bloqueadoHasta = 0; // Marca de tiempo (ms) hasta la que se mantiene el resultado
         let ultimoTextoDetectado = "";
-        const TIEMPO_BLOQUEO_MS = 20000; // 20 segundos
+        const TIEMPO_BLOQUEO_MS = 5000; // 5 segundos
 
         async function init() {
             const modelURL = URL + "model.json";
@@ -144,10 +144,7 @@
         }
     </script>
    
-	<!--camara trasera-->
-	// Cargar el modelo y los metadatos
-model = await tmImage.load(modelURL, metadataURL);
-maxPredictions = model.getTotalClasses();
+	
 </body>
 </html>
 
