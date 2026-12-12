@@ -54,12 +54,14 @@
     <!-- Librerías de TensorFlow.js y Teachable Machine -->
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
-    
     <script type="text/javascript">
         // ¡REEMPLAZA ESTA URL CON LA DE TU MODELO DE TEACHABLE MACHINE!
         const URL = "https://teachablemachine.withgoogle.com/models/SpYDKIo3a/";
 
         let model, webcam, labelContainer, maxPredictions;
+        let bloqueadoHasta = 0; // Marca de tiempo (ms) hasta la que se mantiene el resultado
+        let ultimoTextoDetectado = "";
+        const TIEMPO_BLOQUEO_MS = 20000; // 20 segundos
 
         async function init() {
             const modelURL = URL + "model.json";
@@ -91,6 +93,16 @@
         }
 
         async function predict() {
+            const ahora = Date.now();
+
+            // Mientras dure la pausa de 20 segundos, mantener el resultado mostrado
+            if (ahora < bloqueadoHasta) {
+                if (ultimoTextoDetectado) {
+                    labelContainer.innerHTML = ultimoTextoDetectado;
+                }
+                return;
+            }
+
             // Predicción basada en la imagen actual de la webcam
             const prediction = await model.predict(webcam.canvas);
             
@@ -105,10 +117,12 @@
                 }
             }
 
-            // Mostrar el resultado en pantalla si la seguridad es alta (> 80%)
+            // Mostrar el resultado en pantalla si la seguridad es alta (> 80%) y congelarlo 20 s
             if (mayorProbabilidad > 0.8) {
-                labelContainer.innerHTML = `Residuo detectado: <span style="color: #38a169;">${mejorClase}</span> (${Math.round(mayorProbabilidad * 100)}%)`;
+                ultimoTextoDetectado = `Residuo detectado: <span style="color: #38a169;">${mejorClase}</span> (${Math.round(mayorProbabilidad * 100)}%)`;
+                labelContainer.innerHTML = ultimoTextoDetectado;
                 actualizarConsejo(mejorClase);
+                bloqueadoHasta = ahora + TIEMPO_BLOQUEO_MS;
             } else {
                 labelContainer.innerHTML = "Acerca más el residuo a la cámara...";
             }
@@ -129,6 +143,7 @@
             }
         }
     </script>
+   
 	<!--camara trasera-->
 	// Cargar el modelo y los metadatos
 model = await tmImage.load(modelURL, metadataURL);
