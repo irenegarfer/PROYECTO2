@@ -7,7 +7,7 @@
 	<!--Estilo para el logo-->
 	<style>
 		.logo {
- 		 max-height: 200px; /* Controla la altura del logo */
+ 		 max-height: 40px; /* Controla la altura del logo */
  		 width: auto;      /* Mantiene la proporción original de la imagen */
  		 display: block;
 		}
@@ -16,25 +16,28 @@
 
 	
     <!-- Hojas de estilo de los tres equipos -->
-    <link rel="stylesheet" href="css/theme.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/tema.css">
+    <link rel="stylesheet" href="css/diseño.css">
+    <link rel="stylesheet" href="css/componentes.css">
 
 </head>
 <body>
 
     <div class="container">
-		<br>
-		<br>
     	
 		<img src="logo_reciclaje.png" class="logo">
 		<h1>RECICLAJE INTELIGENTE</h1>
 		<p class="texto-proyecto">Este proyecto surge como un trabajo general de toda la clase, en el que buscamos fomentar el reciclaje y facilitar la correcta separación de residuos. Para ello, hemos desarrollado una página web que permite identificar cada tipo de residuo y saber en qué contenedor debe depositarse, ayudando así a cuidar el medioambiente.</p>
 		<p class="texto-centro">Nuestro centro. El IES Valles del Luna, situado en Santa María del Páramo (León), es el centro educativo en el que se desarrolla este proyecto.Santa María del Páramo es una localidad situada en la provincia de León, en la comarca del Páramo Leonés, conocida por su tradición agrícola y su entorno rural. Desde el IES Valles del Luna queremos contribuir al cuidado del medioambiente mediante este proyecto de clase, cuyo objetivo es fomentar el reciclaje, facilitar la identificación de residuos y concienciar sobre la importancia de separar correctamente la basura para reducir la contaminación y proteger nuestro entorno.</p>
 	<!--Aqui ponéis la ubicación incrustada -->
-		 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d23586.02172905862!2d-5.7703186797908295!3d42.358453218760495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd39d4c303d67bf1%3A0xa344f730fac75cbc!2zMjQyNDAgU2FudGEgTWFyw61hIGRlbCBQw6FyYW1vLCBMZcOzbg!5e0!3m2!1ses!2ses!4v1796811940927!5m2!1ses!2ses" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe> 
         <p class="texto-destacado">Acerca un residuo a la cámara para saber dónde reciclarlo y cuidar nuestro instituto.</p>
-        <!-- Botón para iniciar -->
+    <div class="mapa-centro"> 
+		<iframe src="https://maps.app.goo.gl/a5ak5fr2jZeeJsGT9"></iframe>
+	<div class="mapa-centro button"> 
+		<a href="https://maps.app.goo.gl/a5ak5fr2jZeeJsGT9"> mapa IES Valles del Luna</a>
+	</div>
+	</div>
+		<!-- Botón para iniciar -->
         <button onclick="init()" >Encender Cámara</button>
 
         <!-- Contenedor de la cámara -->
@@ -42,7 +45,6 @@
         
         <!-- Resultados del modelo -->
         <div id="label-container">Esperando inicio...</div>
-		
 
         <!-- Mensaje dinámico de salud ambiental -->
         <div class="consejo-saludable" id="consejo-box">
@@ -55,8 +57,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
     
     <script type="text/javascript">
-        <!-- REEMPLAZA ESTA URL CON LA DE TU MODELO DE TEACHABLE MACHINE -->
-        const URL = "https://teachablemachine.withgoogle.com/models/kGAIkRPIt/"; 
+        // ¡REEMPLAZA ESTA URL CON LA DE TU MODELO DE TEACHABLE MACHINE!
+        const URL = "https://teachablemachine.withgoogle.com/models/SpYDKIo3a/";
 
         let model, webcam, labelContainer, maxPredictions;
 
