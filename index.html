@@ -7,18 +7,17 @@
 	<!--Estilo para el logo-->
 	<style>
 		.logo {
- 		 max-height: 40px; /* Controla la altura del logo */
+ 		 max-height: 200px; /* Controla la altura del logo */
  		 width: auto;      /* Mantiene la proporción original de la imagen */
  		 display: block;
 		}
 		
 	</style>
 
-	
     <!-- Hojas de estilo de los tres equipos -->
-    <link rel="stylesheet" href="css/tema.css">
-    <link rel="stylesheet" href="css/diseño.css">
-    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
 
 </head>
 <body>
@@ -70,10 +69,10 @@
             model = await tmImage.load(modelURL, metadataURL);
             maxPredictions = model.getTotalClasses();
 
-            // Configurar la webcam
-            const flip = true; // espejo
+            // Configurar la cámara trasera
+            const flip = false; // sin espejo para cámara trasera
             webcam = new tmImage.Webcam(300, 300, flip); 
-            await webcam.setup(); // Solicitar permisos de cámara
+            await webcam.setup({ facingMode: "environment" }); // Solicitar cámara trasera
             await webcam.play();
             window.requestAnimationFrame(loop);
 
@@ -134,38 +133,6 @@
 	// Cargar el modelo y los metadatos
 model = await tmImage.load(modelURL, metadataURL);
 maxPredictions = model.getTotalClasses();
-
-// Configurar la cámara trasera
-const flip = false; // sin efecto espejo para cámara trasera
-webcam = new tmImage.Webcam(300, 300, flip);
-await webcam.setup({ facingMode: "environment" }); // Solicitar cámara trasera
-await webcam.play();
-window.requestAnimationFrame(loop);
-```[cite: 2]
-
-### Pasos para aplicarlo y comprobarlo
-
-<Steps>
-  <Step subtitle="Línea de configuración" title="Cambiar flip a false">
-    Sustituye `const flip = true;` por `const flip = false;` para que la imagen de la cámara trasera no salga invertida horizontalmente[cite: 2].
-    *Verification:* La línea muestra `const flip = false;` antes de crear `new tmImage.Webcam(...)`[cite: 2].
-  </Step>
-  <Step subtitle="Permisos de cámara" title="Indicar facingMode environment en setup()">
-    Modifica `await webcam.setup();` para pasar `{ facingMode: "environment" }` como argumento[cite: 2].
-    *Verification:* La llamada queda escrita exactamente como `await webcam.setup({ facingMode: "environment" });`.
-  </Step>
-  <Step subtitle="Comprobación en dispositivo" title="Probar en el móvil por HTTPS">
-    Abre la página desde el navegador del móvil asegurándote de que la URL use **HTTPS** (o `localhost` en pruebas locales) y acepta el permiso de cámara.
-    *Verification:* El vídeo en pantalla muestra lo que enfoca la cámara trasera sin efecto espejo.
-  </Step>
-</Steps>
-
-> **Nota importante:** Los navegadores móviles bloquean el acceso a la cámara en páginas servidas por `http://` normal (fuera de `localhost`). Si el móvil no muestra la cámara, revisa que estés sirviendo el proyecto con `https://` y que el navegador tenga permiso de cámara concedido.
-
-<ElicitationsGroup message="Si al probarlo ocurre algo distinto o necesitas adaptarlo:">
-  <Elicitation label="Sigue usando la delantera" query="He puesto facingMode environment pero el móvil sigue abriendo la cámara delantera. ¿Qué puedo revisar?"/>
-  <Elicitation label="Botón cambiar cámara" query="¿Cómo puedo añadir un botón para alternar entre cámara trasera y delantera?"/>
-  <Elicitation label="No pide permiso" query="Al abrir la web en el móvil no me pide permiso de cámara ni muestra vídeo. ¿Qué puede fallar?"/>
-</ElicitationsGroup>
 </body>
 </html>
+
