@@ -7,7 +7,7 @@
 }
 
 body {
-    margin: 0;
+    margin: 5%;
     padding: 20px;
 }
 
@@ -18,14 +18,6 @@ body {
     padding: 25px;
 }
 
-/* IMAGEN DEL LOGO */
-
-.logo {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: 0 auto 15px;
-}
 
 /* MAPA DEL CENTRO */
 
