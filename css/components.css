@@ -30,7 +30,7 @@
    BOTÓN DE CÁMARA
 ===================================== */
 
-.mapa-centro button {
+.boton-camara {
     background: linear-gradient(135deg, #38a169, #2f855a);
     color: white;
     border: none;
