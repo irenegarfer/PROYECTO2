@@ -13,15 +13,14 @@
 
 /* Colores y estilo general */
 body {
-  margin: 0;
+  margin: 80px;
   background-color: #f0fdf4;
   color: #1e293b;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 16px;
   line-height: 1.6;
-  display: flex;
+  text-align: justify;
 }
-
 
 /* Títulos principales */
 h1 {
